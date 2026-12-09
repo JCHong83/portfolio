@@ -65,7 +65,7 @@ export default function AboutPage() {
                 <p>
                   My journey started when I realized I needed to build something.
                   Following my passion for digital software and hardware technology,
-                  I assembled displays, I coded web and mobile apps, and followed followed projects involving LCD and LED technology.
+                  I assembled displays, I coded web and mobile apps, and followed projects involving LCD and LED technology.
                 </p>
                 <p>
                   Whether it’s engineering the transparency of an LCD screen or 

@@ -19,7 +19,7 @@ export default function Header() {
     <header className="fixed top-0 w-full z-50 border-b border-zinc-100 bg-white/80 backdrop-blur-md">
       <nav className="max-w-350 mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo - Bold & Typographic */}
-        <Link href="/" className="text-xl font-black tracking-toghter uppercase">
+        <Link href="/" className="text-xl font-black tracking-tighter uppercase">
           JC <span className="text-zinc-400"> & Co.</span>
         </Link>
 

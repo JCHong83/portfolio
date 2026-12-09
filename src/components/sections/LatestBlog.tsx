@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next//image";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { urlFor } from "@/sanity/lib/image";
 
@@ -16,6 +16,9 @@ interface Post {
 }
 
 export default function LatestBlog({ posts }: { posts: Post[] }) {
+  // Nothing to feature yet: hide the section instead of crashing the home page.
+  if (!posts?.length) return null;
+
   // We split the array: the first post is the big feature, the rest go in the list
   const featuredPost = posts[0];
   const listPosts = posts.slice(1, 5); // Take up to 4 more posts for the List
@@ -51,9 +54,11 @@ export default function LatestBlog({ posts }: { posts: Post[] }) {
                 )}
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="bg-black text-white px-2 py-0.5 text-[9px] uppercase font-mono tracking-widest">
-                  {featuredPost.categoryTitle}
-                </span>
+                {featuredPost.categoryTitle && (
+                  <span className="bg-black text-white px-2 py-0.5 text-[9px] uppercase font-mono tracking-widest">
+                    {featuredPost.categoryTitle}
+                  </span>
+                )}
                 <span className="font-mono-tech text-[10px] text-zinc-400">
                   {new Date(featuredPost.publishedAt).getFullYear()}
                 </span>
@@ -84,7 +89,7 @@ export default function LatestBlog({ posts }: { posts: Post[] }) {
                   >
                     <div className="max-w-[85%]">
                       <span className="font-mono-tech text-[9px] text-zinc-400 uppercase mb-2 block">
-                        {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric'})} - {post.categoryTitle}
+                        {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric'})}{post.categoryTitle ? ` - ${post.categoryTitle}` : ""}
                       </span>
                       <h4 className="text-xl md:text-2xl font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform duration-300">
                         {post.title}

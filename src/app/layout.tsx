@@ -16,8 +16,8 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Visionary Digital | LCD, LED & Development",
-  description: "Boutique agency for high-end displays and startup building.",
+  title: "JC&Co. | Web & Mobile Development",
+  description: "Websites and mobile apps for businesses in Italy and across Europe. Based in Milan.",
 };
 
 export default function RootLayout({

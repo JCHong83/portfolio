@@ -3,13 +3,14 @@ import { BLOG_DETAIL_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "@/components/blog/RichText";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { urlFor } from "@/sanity/lib/image";
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await client.fetch(BLOG_DETAIL_QUERY, { slug });
 
-  if (!post) return <div>Post not found</div>;
+  if (!post) notFound();
 
   return (
     <main className="min-h-screen bg-white pb-32">
@@ -17,12 +18,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       <header className="px-6 md:px-12 pt-40 pb-20 border-b border-zinc-100">
         <div className="max-w-250 mx-auto text-center">
           <span className="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-400 mb-6 block">
-            {post.category} — {new Date(post.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {post.category ? `${post.category} — ` : ""}{new Date(post.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
           <h1 className="text-5xl md:text-8xl leading-[0.9] uppercase font-black tracking-tighter mb-8">
             {post.title}
           </h1>
-          <div className="font-mono-tech text-[10px] uppercase">By {post.author}</div>
+          <div className="font-mono-tech text-[10px] uppercase">By {post.author || "JC&Co."}</div>
         </div>
       </header>
 
