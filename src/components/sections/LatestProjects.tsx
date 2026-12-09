@@ -4,6 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { urlFor } from "@/sanity/lib/image";
+import { href } from "@/i18n/routes";
+import type { Locale } from "@/i18n/config";
+
 
 interface Project {
   _id: string;
@@ -13,7 +16,7 @@ interface Project {
   categoryTitle: string;
 }
 
-export default function LatestProjects({projects}: { projects: Project[] }) {
+export default function LatestProjects({ projects, locale }: { projects: Project[]; locale: Locale }) {
   return (
     <section className="bg-white px-6 py-24 md:px-12">
       <div className="max-w-350 mx-auto">
@@ -27,7 +30,7 @@ export default function LatestProjects({projects}: { projects: Project[] }) {
             <h2 className="text-5xl md:text-7xl uppercase leading-none">Featured <br/> <span className="text-zinc-300">Work</span></h2>
           </motion.div>
 
-          <Link href="/what-we-do" className="font-mono-tech text-xs border-b border-black pb-1 hover:text-zinc-400 hover:border-zinc-400 transition-all hidden md:block">
+          <Link href={href(locale, "projects")} className="font-mono-tech text-xs border-b border-black pb-1 hover:text-zinc-400 hover:border-zinc-400 transition-all hidden md:block">
             View All Projects →
           </Link>
         </div>
@@ -42,7 +45,7 @@ export default function LatestProjects({projects}: { projects: Project[] }) {
               transition={{ delay: index * 0.1 }}
               className="bg-white p-6 md:p-12 group"
             >
-              <Link href={`/projects/${project.slug.current}`}>
+              <Link href={href(locale, "projects", project.slug.current)}>
                 <div className="relative aspect-16/10 overflow-hidden mb-8 bg-zinc-100">
                   {project.mainImage && (
                     <Image
@@ -75,7 +78,7 @@ export default function LatestProjects({projects}: { projects: Project[] }) {
           ))}
         </div>
 
-        <Link href="/what-we-do" className="mt-12 font-mono-tech text-xs inline-block md:hidden">
+        <Link href={href(locale, "projects")} className="mt-12 font-mono-tech text-xs inline-block md:hidden">
           View All Projects →
         </Link>
       </div>

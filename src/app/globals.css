@@ -8,6 +8,11 @@
 
   --color-brand-black: #0a0a0a;
   --color-brand-grey: #f5f5f7;
+
+  /* Single accent: use as a background with black text (contrast 6.3:1 on #0a0a0a).
+     White text on it fails WCAG, so never use it that way. */
+  --color-accent: #ff5a1f;
+  --color-accent-hover: #ff7a47;
 }
 
 /* Customizing Global Elements in v4 */
@@ -26,8 +31,9 @@
     overflow-x: hidden;
   }
 
-  /* We define the "Creative Apes" style typography here */
-  h1 {
+  /* Display typography for the public site only (body.site), so the admin
+     panel keeps normal-sized headings. */
+  .site h1 {
     font-size: clamp(3rem, 12vw, 14rem);
     font-weight: 900;
     line-height: 0.85;
@@ -35,7 +41,7 @@
     text-transform: uppercase;
   }
 
-  h2 {
+  .site h2 {
     font-size: clamp(2rem, 6vw, 6rem);
     font-weight: 800;
     line-height: 1;
@@ -51,6 +57,14 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: theme(--color-zinc-500);
+}
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &:focus-visible {
+    outline-color: var(--color-accent);
+  }
 }
 
 @utility section-padding {

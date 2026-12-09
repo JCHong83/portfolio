@@ -6,7 +6,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { urlFor } from "@/sanity/lib/image";
 
-export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPost({ params }: PageProps<"/[locale]/blog/[slug]">) {
   const { slug } = await params;
   const post = await client.fetch(BLOG_DETAIL_QUERY, { slug });
 

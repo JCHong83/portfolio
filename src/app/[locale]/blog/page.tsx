@@ -3,8 +3,11 @@ import { BLOG_ARCHIVE_QUERY } from "@/sanity/lib/queries";
 import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import Image from "next/image";
+import { href } from "@/i18n/routes";
+import type { Locale } from "@/i18n/config";
 
-export default async function BlogArchive() {
+export default async function BlogArchive({ params }: PageProps<"/[locale]/blog">) {
+  const locale = (await params).locale as Locale;
   const posts = await client.fetch(BLOG_ARCHIVE_QUERY);
 
   return (
@@ -25,7 +28,7 @@ export default async function BlogArchive() {
           {posts.map((post: any) => (
             <Link 
               key={post._id} 
-              href={`/blog/${post.slug.current}`}
+              href={href(locale, "blog", post.slug.current)}
               className="group flex flex-col md:grid md:grid-cols-12 gap-8 py-10 border-b border-zinc-100 hover:bg-zinc-50 transition-colors px-4"
             >
 
