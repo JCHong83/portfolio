@@ -50,9 +50,11 @@ export default async function BlogArchive() {
                 <div>
                   {/* Top Meta: Category & Date */}
                   <div className="flex items-center gap-4 mb-6">
-                    <span className="bg-black text-white px-2 py-0.5 text-[9px] uppercase font-mono tracking-widest">
-                      {post.category}
-                    </span>
+                    {post.category && (
+                      <span className="bg-black text-white px-2 py-0.5 text-[9px] uppercase font-mono tracking-widest">
+                        {post.category}
+                      </span>
+                    )}
                     <span className="font-mono-tech text-[10px] text-zinc-400">
                       {new Date(post.publishedAt).toLocaleDateString('en-US', { 
                         month: 'short', 
@@ -74,7 +76,7 @@ export default async function BlogArchive() {
                 {/* Bottom Meta: Author & Tags */}
                 <div className="mt-8 pt-6 border-t border-zinc-100 flex items-center justify-between">
                   <span className="font-mono-tech text-[10px] text-black uppercase">
-                    Written by {post.author || 'Visionary'}
+                    Written by {post.author || 'JC&Co.'}
                   </span>
                   
                   <div className="flex gap-3">

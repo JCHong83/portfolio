@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site, activeSocials } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -21,24 +22,23 @@ export default function Footer() {
               <span className="font-mono-tech text-zinc-400">Navigation</span>
               <Link href="/about" className="hover:underline">About Me</Link>
               <Link href="/blog" className="hover:underline">Insights</Link>
-              <Link href="/#what-we-do" className="hover:underline">Services</Link>
+              <Link href="/what-we-do" className="hover:underline">Services</Link>
+              <Link href="/contact" className="hover:underline">Contact</Link>
             </div>
             <div className="flex flex-col gap-4">
-              <span className="font-mono-tech text-zinc-400">Social</span>
-              <a href="#" className="hover:underline">LinkedIn</a>
-              <a href="#" className="hover:underline">Instagram</a>
-              <a href="#" className="hover:underline">X / Twitter</a>
+              <span className="font-mono-tech text-zinc-400">Contact</span>
+              <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a>
+              {activeSocials.map((s) => (
+                <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.name}</a>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-zinc-200 flex flex-col md:flex-row justify-between gap-6 font-mono-tech text-[10px]">
-          <p>© 2026 JC&Co. All rights reserved.</p>
-          <div className="flex gap-8">
-            <p>Loc. Italy</p>
-            <p></p>
-          </div>
+          <p>© {new Date().getFullYear()} {site.name} All rights reserved.</p>
+          <p>{site.location}</p>
         </div>
       </div>
     </footer>
