@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/it";
 import { CONTACT_SERVICES } from "@/lib/services";
 import { Button } from "@/components/ui/Button";
-import { sendEmail, type ContactState } from "./actions";
+import { submitInquiry, type ContactState } from "./actions";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -14,7 +14,7 @@ const labelCls = "font-mono-tech text-[9px] text-zinc-400 uppercase";
 const inputCls = "bg-transparent text-xl outline-none placeholder:text-zinc-300";
 
 export default function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const [state, formAction, pending] = useActionState(sendEmail, initialState);
+  const [state, formAction, pending] = useActionState(submitInquiry, initialState);
   const t = dict.contact.form;
 
   if (state.status === "success") {

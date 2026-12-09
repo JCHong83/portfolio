@@ -23,7 +23,7 @@ that converts Italian small-business owners (and European clients remotely) into
 
 - [x] **Step 0: Fix what's broken** (`c8f7aeb`): working contact form, correct email link, no dead social links, no "1970 / N/A", real 404s, typos.
 - [x] **Step 1: Foundation**: database, language routing, design system
-- [ ] **Step 2: Admin panel**
+- [x] **Step 2: Admin panel**
 - [ ] **Step 3: Migration off Sanity**
 - [ ] **Step 4: Agency landing page and public pages**
 - [ ] **Step 5: Legal and SEO**
@@ -61,6 +61,15 @@ that converts Italian small-business owners (and European clients remotely) into
 
 **Why before public pages:** the pages get built on real data, and content can be filled in while the design is built.
 **Effect:** everything is editable from a browser or phone.
+
+**Done notes**
+- Login: `npm run admin:password` prints `ADMIN_PASSWORD_HASH` (scrypt) and `ADMIN_SESSION_SECRET`; put both in `.env.local` and in Vercel. Sessions last 7 days; changing either variable logs everyone out. Failed logins are counted in the `login_attempts` table (5 per IP, 50 in total per 15 minutes), because serverless instances don't share memory.
+- Code: auth in `src/server/auth/`, form helpers and upload action in `src/server/admin/`, UI in `src/components/admin/`, pages in `src/app/admin/` (`(panel)` holds the logged-in pages; each page and server action checks the session itself).
+- Images are resized in the browser (max 2400 px, WebP) before upload, then stored on Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set, or in `public/uploads/` locally (git-ignored). Removed images are not deleted from storage yet.
+- Markdown is rendered by `src/components/Markdown.tsx` (react-markdown, raw HTML ignored), shared by the admin preview and, from Step 4, the public pages.
+- Contact form saves to `inquiries` first, then emails; the visitor sees success if either works, and the inbox shows whether the email went out. Opening an inquiry marks it read.
+- Saves call `updateTag` on `projects` / `posts` / `settings`, so only pages using that data are rebuilt.
+- Admin UI is in English. A post with an English title must have an English body; leaving the English title empty keeps it Italian-only.
 
 ## Step 3: Migration off Sanity
 
@@ -104,7 +113,7 @@ Plus: services, portfolio, case-study pages, blog, about, contact; floating What
 
 ## Needed from JC
 
-- [ ] Admin password (Step 2)
+- [ ] Admin password: run `npm run admin:password` and add the two lines to `.env.local` and Vercel
 - [ ] WhatsApp and phone number, Partita IVA, package prices, social URLs (can be entered in admin settings)
 - [ ] Permission to name each client; color screenshots and live URLs for the projects
 - [ ] Review of the Italian and English copy (Step 4)
