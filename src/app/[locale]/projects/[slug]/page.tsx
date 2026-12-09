@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { urlFor } from "@/sanity/lib/image";
+import { href } from "@/i18n/routes";
+import type { Locale } from "@/i18n/config";
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function ProjectPage({ params }: PageProps<"/[locale]/projects/[slug]">) {
+  const { slug, locale: rawLocale } = await params;
+  const locale = rawLocale as Locale;
   const project = await client.fetch(PROJECT_DETAIL_QUERY, { slug });
   const latest = await client.fetch(LATEST_PROJECTS_QUERY, { slug });
 
@@ -93,7 +96,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {latest.map((item: any) => (
               <Link 
                 key={item._id} 
-                href={`/projects/${item.slug.current}`}
+                href={href(locale, "projects", item.slug.current)}
                 className="bg-black p-8 group hover:bg-zinc-900 transition-colors flex flex-col justify-between aspect-square"
               >
                 <div className="relative w-full aspect-video mb-6 opacity-40 group-hover:opacity-100 group-hover:grayscale-0 grayscale transition-all">

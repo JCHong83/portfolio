@@ -2,11 +2,14 @@ import { client } from "@/sanity/lib/client";
 import { SERVICES_PAGE_QUERY } from "@/sanity/lib/queries";
 import Image from "next/image";
 import Link from "next/link";
-import { urlFor } from "@/sanity/lib/image"; // Ensure you have this helper
+import { urlFor } from "@/sanity/lib/image";
+import { href } from "@/i18n/routes";
+import type { Locale } from "@/i18n/config";
 
 export const revalidate = 60;
 
-export default async function WhatWeDoPage() {
+export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {
+  const locale = (await params).locale as Locale;
   const { categories, projects } = await client.fetch(SERVICES_PAGE_QUERY);
 
   return (
@@ -51,7 +54,7 @@ export default async function WhatWeDoPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {projects.map((project: any) => (
               <Link 
-                href={`/projects/${project.slug.current}`} 
+                href={href(locale, "projects", project.slug.current)} 
                 key={project._id}
                 className="group block"
               >
